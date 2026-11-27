@@ -13,10 +13,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-      - name: Install SDK platform 37
-        run: sdkmanager "platforms;android-37" "build-tools;37.0.0"
+      - name: Install SDK platform 37 and accept licenses
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-37"
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
       - name: Build debug APK
