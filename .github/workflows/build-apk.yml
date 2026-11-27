@@ -1,9 +1,10 @@
 name: Build APK
 
-
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -30,3 +31,10 @@ jobs:
         with:
           name: app-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+      - name: Publish APK to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-1
+          name: AI-Pocket-Chat APK
+          body: Debug APK built by GitHub Actions. Download the .apk file below and install it (allow installation from unknown sources once).
+          files: app/build/outputs/apk/debug/*.apk
